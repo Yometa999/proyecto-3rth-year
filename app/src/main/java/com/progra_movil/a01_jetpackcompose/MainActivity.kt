@@ -1,10 +1,12 @@
 package com.progra_movil.a01_jetpackcompose
 
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
@@ -17,6 +19,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import com.progra_movil.a01_jetpackcompose.ui.theme._01_JetPackComposeTheme
 
@@ -25,25 +28,39 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            Saludar("                Matt")
+//            Saludar("                Matt")
+            MensajeAlerta()
         }
     }
 }
 
 @Composable
-fun Saludar(nombre: String){
-    var mensaje by remember { mutableStateOf("Hola Mundo") }
-    Column() {
-        Text(text = nombre)
-        Text(text = "")
-        Text(text = "Mensaje #2")
-        Button(onClick = {
-            if(mensaje == "Hola Mundo")
-                mensaje = "Cambie"
-            else
-                mensaje = "Hola Mundo"
-        }) {
-            Text(text = mensaje)
-        }
-    }
+fun MensajeAlerta()
+{
+    val contexto = LocalContext.current;
+   Column() {
+       Text(text = "espacios")
+       Text(text = "espacios")
+
+       Button(onClick = {
+           Toast.makeText(contexto,"Buenas soy un toast en Compose", Toast.LENGTH_LONG).show()
+       })
+       {
+           Text(text = "Aprietame soy un botón")
+       }
+   }
 }
+
+//@Composable
+//fun Saludar(nombre: String){
+//    Row() {
+//
+//    }
+//    val contexto = LocalContext.current;
+//    Button(onClick = {
+//        Toast.makeText(contexto,"Buenas soy un toast en Compose", Toast.LENGTH_LONG).show()
+//    })
+//    {
+//        Text(text = "Aprietame soy un botón")
+//    }
+//}
