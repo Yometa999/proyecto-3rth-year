@@ -1,66 +1,73 @@
 package com.progra_movil.a01_jetpackcompose
 
 import android.os.Bundle
-import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
-import androidx.compose.material3.Scaffold
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.getValue  // <--- ¡Esta es la que te falta!
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.tooling.preview.Preview
-import com.progra_movil.a01_jetpackcompose.ui.theme._01_JetPackComposeTheme
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.unit.dp
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-//            Saludar("                Matt")
-            MensajeAlerta()
+            Column {
+                primeraFuncion()
+                HelloWorld()
+            }
         }
     }
 }
 
 @Composable
-fun MensajeAlerta()
+fun primeraFuncion()
 {
-    val contexto = LocalContext.current;
-   Column() {
-       Text(text = "espacios")
-       Text(text = "espacios")
+    Column(Modifier
+        .safeDrawingPadding()
+    )
+    {
+        Column(Modifier
+            .fillMaxWidth()
+            .background(androidx.compose.ui.graphics.Color.Red)
+        )
+        {
+            Text("Y yo dentro de un Column")
+            Text("Y yo dentro de un Column")
+            Text("Y yo dentro de un Column")
+            Text("Y yo dentro de un Column")
+        }
 
-       Button(onClick = {
-           Toast.makeText(contexto,"Buenas soy un toast en Compose", Toast.LENGTH_LONG).show()
-       })
-       {
-           Text(text = "Aprietame soy un botón")
-       }
-   }
+        Row(
+            Modifier
+                .background(androidx.compose.ui.graphics.Color.Cyan)
+        )
+        {
+            Text("Estoy dentro de un Row")
+            Text(" Row ")
+            Text(" Row ")
+            Text(" Row ")
+            Text(" Row ")
+        }
+    }
 }
 
-//@Composable
-//fun Saludar(nombre: String){
-//    Row() {
-//
-//    }
-//    val contexto = LocalContext.current;
-//    Button(onClick = {
-//        Toast.makeText(contexto,"Buenas soy un toast en Compose", Toast.LENGTH_LONG).show()
-//    })
-//    {
-//        Text(text = "Aprietame soy un botón")
-//    }
-//}
+@Composable
+fun HelloWorld() {
+    Text(text = "Hello World")
+}
