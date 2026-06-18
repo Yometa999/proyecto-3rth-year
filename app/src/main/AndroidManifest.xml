@@ -22,11 +22,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity
-            android:name=".RegisterStudentActivity"
-            android:exported="false"
-            android:label="Registro de Estudiante"
-            android:theme="@style/Theme._01_JetPackCompose" />
     </application>
 
 </manifest>
